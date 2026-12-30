@@ -220,9 +220,9 @@ nav a{white-space:nowrap}html:lang(ja) nav{font-size:15px;gap:clamp(12px,1.5vw,2
 <main id="top">
 <section class="hero" aria-roledescription="carousel">
 <div class="track" id="track" tabindex="0">
-<div class="slide" style="--c:#f5dccb"><img src="img/combo.jpg" alt="" style="object-position:50% 46%"><div class="cap"><b data-t="g1">콤보 눈썹</b><h1 data-t="h1">결은 한 올씩, 음영은 부드럽게.</h1><a class="pill" href="#book" data-t="n6">예약하기</a></div></div>
-<div class="slide" style="--c:#e6c9b0"><img src="img/men.jpg" alt="" style="object-position:50% 46%"><div class="cap"><b data-t="g2">남자 눈썹</b><h2 data-t="h2">그린 티 없이, 인상만 또렷하게.</h2><a class="pill" href="#book" data-t="n6">예약하기</a></div></div>
-<div class="slide" style="--c:#f0d2bd"><img src="img/lips.jpg" alt="" style="object-position:50% 42%"><div class="cap"><b data-t="g3">입술</b><h2 data-t="h3">내 입술에 어울리는 색을 함께 고릅니다.</h2><a class="pill" href="#book" data-t="n6">예약하기</a></div></div>
+<div class="slide" style="--c:#f5dccb"><img data-p="hero1" src="img/combo.jpg" alt="" style="object-position:50% 46%"><div class="cap"><b data-t="g1">콤보 눈썹</b><h1 data-t="h1">결은 한 올씩, 음영은 부드럽게.</h1><a class="pill" href="#book" data-t="n6">예약하기</a></div></div>
+<div class="slide" style="--c:#e6c9b0"><img data-p="hero2" src="img/men.jpg" alt="" style="object-position:50% 46%"><div class="cap"><b data-t="g2">남자 눈썹</b><h2 data-t="h2">그린 티 없이, 인상만 또렷하게.</h2><a class="pill" href="#book" data-t="n6">예약하기</a></div></div>
+<div class="slide" style="--c:#f0d2bd"><img data-p="hero3" src="img/lips.jpg" alt="" style="object-position:50% 42%"><div class="cap"><b data-t="g3">입술</b><h2 data-t="h3">내 입술에 어울리는 색을 함께 고릅니다.</h2><a class="pill" href="#book" data-t="n6">예약하기</a></div></div>
 </div>
 <div class="bars" id="bars" role="group" aria-label="Slides"><button aria-label="1 / 3" class="on"></button><button aria-label="2 / 3"></button><button aria-label="3 / 3"></button></div>
 </section>
@@ -235,7 +235,7 @@ nav a{white-space:nowrap}html:lang(ja) nav{font-size:15px;gap:clamp(12px,1.5vw,2
 </section>
 
 <section class="sec sig"><div class="w g">
-<div class="ph"><img src="img/face.jpg" alt="" style="object-position:50% 12%"></div>
+<div class="ph"><img data-p="sig" src="img/face.jpg" alt="" style="object-position:50% 12%"></div>
 <div class="tx"><h2 data-t="s">유행보다 내 얼굴에 맞는 각도를 찾아요</h2>
 <p class="lead" data-t="sp">바로 그리지 않아요. 네 가지를 먼저 보고 아치, 길이, 진하기를 함께 정합니다. 기법은 상담 후에 바꿀 수 있어요.</p>
 <ol class="box"><li><b data-t="s1">얼굴형</b><span data-t="s1p">아치와 길이의 기준을 잡아요</span></li><li><b data-t="s2">근육의 움직임</b><span data-t="s2p">표정을 지을 때 좌우 균형을 봐요</span></li><li><b data-t="s3">기존 눈썹 결</b><span data-t="s3p">새로 그릴 결의 방향을 맞춰요</span></li><li><b data-t="s4">피부 상태</b><span data-t="s4p">기법과 진하기를 정해요</span></li></ol></div>
@@ -276,7 +276,7 @@ nav a{white-space:nowrap}html:lang(ja) nav{font-size:15px;gap:clamp(12px,1.5vw,2
 <h2 data-t="f">자주 묻는 질문</h2><div class="box" id="qa"></div>
 </div></section>
 
-<section class="sec end" id="end"><div class="w"><img class="sign" src="img/sign.jpg" alt="RISH BROW" loading="lazy"><h2 data-t="e">내 얼굴에 맞는 모양, 같이 찾아봐요</h2><a class="pill" href="#book" data-t="n6">예약하기</a></div></section>
+<section class="sec end" id="end"><div class="w"><img data-p="sign" class="sign" src="img/sign.jpg" alt="RISH BROW" loading="lazy"><h2 data-t="e">내 얼굴에 맞는 모양, 같이 찾아봐요</h2><a class="pill" href="#book" data-t="n6">예약하기</a></div></section>
 </main>
 <footer><div class="w"><span class="logo">RISH BROW</span><a href="https://www.instagram.com/rish.brow/">@rish.brow</a><a href="https://www.instagram.com/rish_artmake/">@rish_artmake</a><dl id="biz"></dl><p class="cr">© RISH BROW</p></div></footer>
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-t"><div class="sh"><span id="sheet-t" data-t="n6">예약하기</span><button class="x" id="sheet-x" aria-label="Close"></button></div><div class="chat"></div></dialog>
@@ -339,7 +339,9 @@ msg:[s=>`안녕하세요! ${s} 상담 받고 싶어요 😊`,s=>`こんにちは
 ok:['문의 내용을 복사했어요. 채팅창에 붙여넣으세요.','お問い合わせ内容をコピーしました。チャットに貼り付けてください。','Message copied. Paste it into the chat.']};
 const LI={ko:0,ja:1,en:2};
 let L='ko',Q=0,W='ko';const QS=M.filter(m=>m.q);
-const im=(f,p)=>`<img src="img/${f}.jpg" alt="" loading="lazy"${p?` style="object-position:${p}"`:''}>`;
+/* SLOT: 관리자 페이지에서 자리마다 고른 사진 주소. 처음 사진 그대로면 비어 있고, 못 불러오면 처음 사진으로 돌아간다 */
+let SLOT={};
+const im=(f,p,at)=>`<img src="${SLOT[at]||`img/${f}.jpg`}" alt="" loading="lazy"${SLOT[at]?` onerror="this.onerror=null;this.src='img/${f}.jpg'"`:''}${p?` style="object-position:${p}"`:''}>`;
 
 /* 가격은 언어에 맞는 통화 하나만 보여준다: 한국어 원화, 일본어 엔화, 영어 달러 */
 function menu(){const i=LI[L],P=L==='ko'||!SHOW_JP?'kr':L==='ja'?'jp':'us',yen=n=>P==='us'?'$'+Math.round(n/JPY_PER_USD):'¥'+n.toLocaleString('en-US');
@@ -349,7 +351,7 @@ function menu(){const i=LI[L],P=L==='ko'||!SHOW_JP?'kr':L==='ja'?'jp':'us',yen=n
    const a=(m.list||[]).map(([n,v])=>`<div><span>${n[i]}</span><strong>${yen(v)}</strong></div>`).join('')+(m.a||[]).map(([n,v])=>`<div><span>${n[i]}</span><strong>+${yen(v)}</strong></div>`).join('');
    if(a)p+=`<div class="add">${a}</div>`;
   }else p=m.kr?`<div class="pr"><b>₩${m.kr.toLocaleString('en-US')}</b></div>`:`<div class="pr q"><b>${X.asks[i]}</b></div>`;
-  return `<li id="m-${m.id}"><div class="im">${im(m.im,m.pos)}</div><h3>${m.n[i]}</h3><p>${m.d[i]}</p>${p}${m.q?`<button class="ask" data-k="${m.id}" aria-label="${m.q[i]} ${X.one[i]}">${X.one[i]}</button>`:''}</li>`}).join('');
+  return `<li id="m-${m.id}"><div class="im">${im(m.im,m.pos,'m-'+m.id)}</div><h3>${m.n[i]}</h3><p>${m.d[i]}</p>${p}${m.q?`<button class="ask" data-k="${m.id}" aria-label="${m.q[i]} ${X.one[i]}">${X.one[i]}</button>`:''}</li>`}).join('');
  $('#terms').textContent=X.terms.kr[i]}
 
 /* 상담창 두 곳(본문, 올라오는 창)을 같은 상태로 그린다. W=고른 메신저, Q=고른 시술 */
@@ -367,19 +369,30 @@ function chat(){const i=LI[L],msg=X.msg[i](QS[Q].q[i]);
   q('.send').href=WAY[W][0];q('.send').textContent=X.send[i](WAY[W][1][i]);q('.note').textContent=X.tip[i]})}
 
 /* 센세이가 관리자 페이지에서 '홈페이지에 보이기'를 켠 사진과 영상. 못 불러오면 기본 사진만 보여준다 */
-const MEDIA='https://rishbrow-admin.rishbrow.workers.dev';let UP=[];
+const MEDIA='https://rishbrow-admin.rishbrow.workers.dev';let UP=null;
 const CAT={brow:['눈썹','眉毛','Brows'],men:['남자 눈썹','メンズ眉','Men’s brows'],line:['애교살','涙袋','Under-eye'],eye:['아이라인','アイライン','Eyeliner'],hair:['헤어라인','ヘアライン','Hairline'],lip:['입술','リップ','Lips'],perm:['속눈썹 펌','まつ毛パーマ','Lash perm'],lift:['브로우 리프트','ブロウリフト','Brow lift']};
 const vio=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(!on)v.pause();else if(!calm&&!v.dataset.hold)v.play().catch(()=>{})}),{threshold:.5});
 function cards(){const i=LI[L];vio.disconnect();
- $('#cards').innerHTML=UP.map(f=>{const n=CAT[f.cat]?CAT[f.cat][i]:'';return `<div class="card up"><div class="im">${f.video?`<button aria-label="${n} ${['영상 재생, 멈춤','動画の再生・停止','Play or pause video'][i]}"><video src="${f.src}#t=0.1" muted loop playsinline preload="metadata"></video></button>`:`<img src="${f.src}" alt="${n}" loading="lazy">`}</div><p>${n}</p></div>`}).join('')+R.map(([f,n])=>f==='BA'?`<div class="card ba"><div><figure>${im('men-before')}<em>${X.ba[i][0]}</em></figure><figure>${im('men-after')}<em>${X.ba[i][1]}</em></figure></div><p>${X.ba[i][2]}</p></div>`:`<div class="card"><div class="im">${im(f)}</div><p>${n[i]}</p></div>`).join('');
+ const up=f=>{const n=f.cap?f.cap[i]:CAT[f.cat]?CAT[f.cat][i]:'';return `<div class="card up"><div class="im">${f.video?`<button aria-label="${n} ${['영상 재생, 멈춤','動画の再生・停止','Play or pause video'][i]}"><video src="${f.src}#t=0.1" muted loop playsinline preload="metadata"></video></button>`:`<img src="${f.src}" alt="${n}" loading="lazy">`}</div><p>${n}</p></div>`},
+  ba=`<div class="card ba"><div><figure>${im('men-before','','ba1')}<em>${X.ba[i][0]}</em></figure><figure>${im('men-after','','ba2')}<em>${X.ba[i][1]}</em></figure></div><p>${X.ba[i][2]}</p></div>`;
+ /* 관리자 서버에서 목록을 받기 전이나 못 받았을 때는 처음 사진(R)을 보여준다 */
+ const c=(UP||R.filter(r=>r[1]).map(([f,cap])=>({src:`img/${f}.jpg`,cap}))).map(up);if(!UP||SLOT.ba)c.splice(1,0,ba);
+ $('#cards').innerHTML=c.join('');$('#results').hidden=!c.length;
  $$('#cards .up').forEach(c=>{const m=c.querySelector('img,video');m.onerror=()=>c.remove();
   if(m.tagName==='VIDEO'){vio.observe(m);m.parentNode.onclick=()=>{if(m.paused){delete m.dataset.hold;m.play().catch(()=>{})}else{m.dataset.hold=1;m.pause()}}}})}
-fetch(MEDIA+'/api/public').then(r=>r.ok?r.json():[]).then(d=>{UP=d.filter(f=>f.src.startsWith(MEDIA+'/media/')&&/^[\w.:/-]+$/.test(f.src)).reverse().slice(0,20);if(UP.length)cards()}).catch(()=>{});
+fetch(MEDIA+'/api/site').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+ d=d.filter(f=>f.src.startsWith(MEDIA+'/media/')&&/^[\w.:/-]+$/.test(f.src));
+ const esc=t=>String(t).replace(/[&<>"]/g,''),on={},local=f=>/^[\w-]+\.(jpg|mp4)$/.test(f.base||'')?'img/'+f.base:'';
+ d.forEach(f=>{f.cap=Array.isArray(f.cap)?f.cap.map(esc):null;on[f.place]=1;if(f.place==='strip')f.src=local(f)||f.src;else if(!local(f))SLOT[f.place]=f.src});
+ SLOT.ba=on.ba1&&on.ba2;UP=d.filter(f=>f.place==='strip').reverse().slice(0,20);
+ $$('[data-p]').forEach(e=>{const s=SLOT[e.dataset.p],o=e.getAttribute('src');if(s){e.onerror=()=>{e.onerror=null;e.src=o};e.src=s}});
+ if(SLOT.artist){const v=$('#av'),p=!v.paused;v.removeAttribute('poster');v.preload='metadata';v.src=SLOT.artist;if(p)v.play().catch(()=>{})}
+ lang(L)}).catch(()=>{});
 
 function lang(l,save){L=l;const i=LI[l];document.documentElement.lang=l;
  $$('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
- $('#quick').innerHTML=M.filter(m=>m.q).map(m=>`<li><a href="#m-${m.id}">${im(m.im,m.pos)}${m.q[i]}</a></li>`).join('');
+ $('#quick').innerHTML=M.filter(m=>m.q).map(m=>`<li><a href="#m-${m.id}">${im(m.im,m.pos,'m-'+m.id)}${m.q[i]}</a></li>`).join('');
  cards();
  $('#checks').innerHTML=X.chk[i].map((c,k)=>`<details><summary>${c}</summary><p>${X.why[i][k]}</p></details>`).join('');
  $('#whyn').textContent=X.whyn[i];
