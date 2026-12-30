@@ -65,6 +65,7 @@ html:lang(ja) .cap :is(h1,h2){font-size:clamp(31px,3.9vw,50px);line-height:1.3;l
 .cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(18px,3vw,calc((100vw - 1180px)/2 + 3vw))}.cards::-webkit-scrollbar{display:none}
 .card{flex:0 0 clamp(244px,25vw,312px);scroll-snap-align:center}
 .card .im{aspect-ratio:3/3.9;border-radius:30px;overflow:hidden}
+.card .im button{display:block;width:100%;height:100%;padding:0;border:0;background:none}.card .im video{width:100%;height:100%;object-fit:cover;display:block}
 .card p{padding:14px 6px 0;font-size:18px;font-weight:600;line-height:1.4}
 .card.ba{flex-basis:clamp(320px,47vw,610px);display:flex;flex-direction:column}
 .ba>div{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:30px;overflow:hidden}
@@ -365,11 +366,21 @@ function chat(){const i=LI[L],msg=X.msg[i](QS[Q].q[i]);
   const u=q('.bub');if(u.textContent!==msg){const n=u.cloneNode();n.textContent=msg;u.replaceWith(n)}
   q('.send').href=WAY[W][0];q('.send').textContent=X.send[i](WAY[W][1][i]);q('.note').textContent=X.tip[i]})}
 
+/* 센세이가 관리자 페이지에서 '홈페이지에 보이기'를 켠 사진과 영상. 못 불러오면 기본 사진만 보여준다 */
+const MEDIA='https://rishbrow-admin.rishbrow.workers.dev';let UP=[];
+const CAT={brow:['눈썹','眉毛','Brows'],men:['남자 눈썹','メンズ眉','Men’s brows'],line:['애교살','涙袋','Under-eye'],eye:['아이라인','アイライン','Eyeliner'],hair:['헤어라인','ヘアライン','Hairline'],lip:['입술','リップ','Lips'],perm:['속눈썹 펌','まつ毛パーマ','Lash perm'],lift:['브로우 리프트','ブロウリフト','Brow lift']};
+const vio=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(!on)v.pause();else if(!calm&&!v.dataset.hold)v.play().catch(()=>{})}),{threshold:.5});
+function cards(){const i=LI[L];vio.disconnect();
+ $('#cards').innerHTML=UP.map(f=>{const n=CAT[f.cat]?CAT[f.cat][i]:'';return `<div class="card up"><div class="im">${f.video?`<button aria-label="${n} ${['영상 재생, 멈춤','動画の再生・停止','Play or pause video'][i]}"><video src="${f.src}#t=0.1" muted loop playsinline preload="metadata"></video></button>`:`<img src="${f.src}" alt="${n}" loading="lazy">`}</div><p>${n}</p></div>`}).join('')+R.map(([f,n])=>f==='BA'?`<div class="card ba"><div><figure>${im('men-before')}<em>${X.ba[i][0]}</em></figure><figure>${im('men-after')}<em>${X.ba[i][1]}</em></figure></div><p>${X.ba[i][2]}</p></div>`:`<div class="card"><div class="im">${im(f)}</div><p>${n[i]}</p></div>`).join('');
+ $$('#cards .up').forEach(c=>{const m=c.querySelector('img,video');m.onerror=()=>c.remove();
+  if(m.tagName==='VIDEO'){vio.observe(m);m.parentNode.onclick=()=>{if(m.paused){delete m.dataset.hold;m.play().catch(()=>{})}else{m.dataset.hold=1;m.pause()}}}})}
+fetch(MEDIA+'/api/public').then(r=>r.ok?r.json():[]).then(d=>{UP=d.filter(f=>f.src.startsWith(MEDIA+'/media/')&&/^[\w.:/-]+$/.test(f.src)).reverse().slice(0,20);if(UP.length)cards()}).catch(()=>{});
+
 function lang(l,save){L=l;const i=LI[l];document.documentElement.lang=l;
  $$('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
  $('#quick').innerHTML=M.filter(m=>m.q).map(m=>`<li><a href="#m-${m.id}">${im(m.im,m.pos)}${m.q[i]}</a></li>`).join('');
- $('#cards').innerHTML=R.map(([f,n])=>f==='BA'?`<div class="card ba"><div><figure>${im('men-before')}<em>${X.ba[i][0]}</em></figure><figure>${im('men-after')}<em>${X.ba[i][1]}</em></figure></div><p>${X.ba[i][2]}</p></div>`:`<div class="card"><div class="im">${im(f)}</div><p>${n[i]}</p></div>`).join('');
+ cards();
  $('#checks').innerHTML=X.chk[i].map((c,k)=>`<details><summary>${c}</summary><p>${X.why[i][k]}</p></details>`).join('');
  $('#whyn').textContent=X.whyn[i];
  $('#biz').innerHTML=X.biz.filter(b=>b[1]).map(([n,v])=>`<div><dt>${n[i]}</dt><dd${v?'':' class="tbd"'}>${v?v[i]:X.tbd[i]}</dd></div>`).join('');
