@@ -172,6 +172,7 @@ main,nav,footer,header .pill{transition:opacity .2s ease}
 .swap main,.swap nav,.swap footer,.swap header .pill{opacity:0}
 /* 원장님 영상 */
 .art .ph{position:relative;overflow:hidden}.art video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.art .ph [hidden]{display:none}.art .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
 .vp{position:absolute;right:16px;top:16px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#ffffffc7;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:grid;place-items:center}
 .vp::before{content:"";border:solid transparent;border-width:8px 0 8px 13px;border-left-color:var(--ink);margin-left:3px}
 .vp.on::before{width:12px;height:14px;border:solid var(--ink);border-width:0 4px;margin:0}
@@ -386,7 +387,11 @@ fetch(MEDIA+'/api/site').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
  d.forEach(f=>{f.cap=Array.isArray(f.cap)?f.cap.map(esc):null;on[f.place]=1;if(f.place==='strip')f.src=local(f)||f.src;else if(!local(f))SLOT[f.place]=f.src});
  SLOT.ba=on.ba1&&on.ba2;UP=d.filter(f=>f.place==='strip').reverse().slice(0,20);
  $$('[data-p]').forEach(e=>{const s=SLOT[e.dataset.p],o=e.getAttribute('src');if(s){e.onerror=()=>{e.onerror=null;e.src=o};e.src=s}});
- if(SLOT.artist){const v=$('#av'),p=!v.paused;v.removeAttribute('poster');v.preload='metadata';v.src=SLOT.artist;if(p)v.play().catch(()=>{})}
+ /* 원장님 자리: 영상이나 사진. 재생할 수 없는 영상이면 처음 영상으로 돌아간다 */
+ const a=d.find(f=>f.place==='artist');
+ if(SLOT.artist){const v=$('#av'),b=$('#av-btn');
+  if(a.video){const p=!v.paused,o=v.poster;v.addEventListener('error',()=>{v.removeAttribute('src');v.poster=o;v.load();if(!hold)v.play().catch(()=>{})},{once:true});v.removeAttribute('poster');v.preload='metadata';v.src=SLOT.artist;if(p)v.play().catch(()=>{})}
+  else{const m=new Image();m.alt=v.getAttribute('aria-label');m.onload=()=>{hold=true;v.pause();v.hidden=b.hidden=true;v.before(m)};m.src=SLOT.artist}}
  lang(L)}).catch(()=>{});
 
 function lang(l,save){L=l;const i=LI[l];document.documentElement.lang=l;
