@@ -259,7 +259,7 @@ nav a{border-bottom:2px solid transparent}nav a[aria-current]{border-color:var(-
 /* 누르면 커진다는 표시 */
 .card .im,.ba figure{position:relative}.card.up .im::after,.ba figure::after{content:"";position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;pointer-events:none;background:#ffffffd9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%233b2716' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 3h4v4M15 3l-5 5M7 15H3v-4M3 15l5-5'/%3E%3C/svg%3E") 50%/18px no-repeat}
 .dw{position:relative}.dk{position:absolute;z-index:1;inset:-22px 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.dk button{height:46px;padding:0;border:0;background:none}#days li{cursor:pointer}.still .dk{display:none}
-.cards{isolation:isolate}.zb .pill{min-height:46px;padding:4px 20px}
+.cards{isolation:isolate;scroll-snap-type:none;-webkit-overflow-scrolling:touch}.card{will-change:auto}.zb .pill{min-height:46px;padding:4px 20px}
 @media(max-width:1020px){.mb{display:grid}.dk{gap:8px}}@media(max-width:1200px){html:lang(ja) .mb{display:grid}}
 @media(max-width:620px){.hero{height:340vh}.heal{height:270vh}.name .alt{display:none}.cta{margin-top:16px}.caps a{margin-top:4px}
 .zb p{flex:1 1 calc(100% - 130px)}.zb .sm{order:0;margin:0}.zb .pill{order:3;margin-left:auto}}
@@ -623,12 +623,17 @@ let to=0,pos=0,rolling=false;
 addEventListener('wheel',e=>{if(e.defaultPrevented||e.ctrlKey||calm||Math.abs(e.deltaX)>Math.abs(e.deltaY)||$('dialog[open]'))return;e.preventDefault();if(!rolling||Math.abs(scrollY-pos)>3){pos=to=scrollY;vel.roll=0;rolling=true}
  to=cl(to+e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1),0,document.documentElement.scrollHeight-innerHeight)},{passive:false});
 const roll=()=>{if(!rolling)return;if(Math.abs(scrollY-pos)>3){rolling=false;return}pos=glide('roll',pos,to,19.2);scrollTo({top:pos,behavior:'instant'});if(Math.abs(pos-to)<.3&&Math.abs(vel.roll)<4)rolling=false};
+let fanned=false;
+const flat=soft=>{if(fanned)return;fanned=true;[...cs.children].forEach(e=>{if(soft&&e.style.transform){e.style.transition='transform .22s ease-out';setTimeout(()=>e.style.transition=e.style.zIndex=e.style.position='',240)}else e.style.zIndex=e.style.position='';e.style.transform=''})};
+['touchstart','pointerdown','scroll'].forEach(k=>cs.addEventListener(k,()=>flat(true),{passive:true}));
+/* 넘기는 도중에 사진을 불러오느라 멈칫하지 않게 미리 받아 둔다 */
+const early=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;$$('#cards img').forEach(m=>{m.loading='eager';m.decode?.().catch(()=>{})})},{rootMargin:'150% 0px'});early.observe($('#results'));
 function frame(now){dt=cl((now-lastT)/1000,.004,.05);lastT=now;roll();ox+=(pmx-ox)*.06;oy+=(pmy-oy)*.06;
  $('#bar').classList.toggle('lite',(val.hero||0)>.2&&$('#hero').getBoundingClientRect().bottom>innerHeight-40);
  if(vis($('#hero')))hero(prog('hero',$('#hero'),vh),now);
  if(vis($('#care')))brow(prog('care',$('#care'),sh));
- /* 결과 카드: 겹쳐 있다가 부채처럼 펼쳐진다 */
- if(vis(cs)&&cs.scrollLeft<innerWidth){const t=1-ease(sg(innerHeight-cs.getBoundingClientRect().top,innerHeight*.04,innerHeight*.72));[...cs.children].slice(0,7).forEach((e,i)=>{e.style.transform=t?`translateX(${(-i*72*t).toFixed(2)}%) rotate(${((i-1.5)*3.2*t).toFixed(2)}deg)`:'';e.style.zIndex=t?9-i:'';e.style.position=t?'relative':''})}
+ /* 결과 카드: 겹쳐 있다가 부채처럼 한 번만 펼쳐진다. 옆으로 넘기기 시작하면 바로 끝내서 손가락과 부딪히지 않게 한다 */
+ if(!fanned&&vis(cs)){const t=1-ease(sg(innerHeight-cs.getBoundingClientRect().top,innerHeight*.02,innerHeight*.45));if(!t)flat();else[...cs.children].slice(0,7).forEach((e,i)=>{e.style.transform=`translateX(${(-i*72*t).toFixed(2)}%) rotate(${((i-1.5)*3.2*t).toFixed(2)}deg)`;e.style.zIndex=9-i;e.style.position='relative'})}
  /* 사진이 올라오면서 열린다 */
  for(const e of grow){const r=e.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)continue;const t=1-ease(sg(innerHeight-r.top,innerHeight*.04,innerHeight*.6)),R=getComputedStyle(e).borderRadius;e.style.clipPath=t?`inset(${(16*t).toFixed(2)}% ${(13*t).toFixed(2)}% round ${parseFloat(R)||0}px)`:'';const m=e.querySelector('img:not([hidden]),video:not([hidden])');if(m)m.style.transform=`scale(${(1.03+.16*t).toFixed(4)})`}
  requestAnimationFrame(frame)}
